@@ -63,6 +63,7 @@ REDIS_PORT=6379
 JWT_ACCESS_SECRET=<임의의 긴 문자열>
 JWT_REFRESH_SECRET=<Access와 다른 긴 문자열>
 OPENAI_API_KEY=<본인 키>
+OPENAI_MODEL=gpt-5.6-luna
 CORS_ORIGIN=http://localhost:5173
 ```
 
