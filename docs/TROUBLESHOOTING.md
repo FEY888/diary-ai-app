@@ -23,6 +23,7 @@
 
 이 수치는 페이지 처리(`LIMIT/OFFSET`)와 전체 건수 조회(`COUNT`)를 뺀 SQL 실행 시간입니다. 실행 시간은 기록했지만 실행 계획은 기록하지 못했고 DB가 메모리에 들고 있는 데이터(캐시) 상태도 맞추지 않았습니다.
 다시 측정할 때는 목록 API가 실행하는 SQL 그대로 비교하고 실행 계획도 함께 남길 생각입니다.
+이 측정은 같은 날짜 중복을 막는 [UNIQUE 인덱스](../src/migrations/1796098564102-MakeDiaryUserDiaryDateUnique.ts)를 추가하기 전에 했습니다. 시드 SQL은 한 사용자에게 같은 날짜를 여러 번 넣기 때문에 UNIQUE 인덱스를 적용한 DB에서는 그대로 실행되지 않습니다.
 
 [시드 SQL](../src/diary/sql/seed-performance-data.sql) · [측정 전](../src/diary/sql/performance/diary-list-before.sql) · [측정 후](../src/diary/sql/performance/diary-list-after.sql) · [관련 커밋](https://github.com/FEY888/diary-ai-app/commit/620ded8)
 
