@@ -4,7 +4,7 @@ import { DiaryAnalysis } from "../../diary_analysis/entities/diary_analysis.enti
 import { Exclude } from "class-transformer";
 
 @Entity('diaries')
-@Index('IDX_diaries_user_diary_date', ['user', 'diaryDate'])
+@Index('IDX_diaries_user_diary_date', ['user', 'diaryDate'],{unique: true})
 export class Diary {
     @PrimaryGeneratedColumn()
     id!: number;
